@@ -1,6 +1,6 @@
 import mongoose from "mongoose";
 
-const studentSchema = new mongoose.Schema(
+const studentSchema = new mongoose.Schema( // Defines document strucutre and rules
   {
     name: {
       type: String,
@@ -32,5 +32,8 @@ const studentSchema = new mongoose.Schema(
   }
 );
 
+// A Model is created from a schema. You use it to create, find, update, and delete documents in MongoDB.
+// "Student" is the model name.
+// studentSchema tells the model what the data should look like.
 const Student = mongoose.model("Student", studentSchema);
 export default Student;

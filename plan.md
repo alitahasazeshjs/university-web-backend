@@ -4,8 +4,8 @@ Learn how to manage the entire student lifecycle.
 - GET /api/students — get all students [x]
 - GET /api/students/:id — get one student [x]
 - POST /api/students — create a student [x]
-- PATCH /api/students/:id — update selected fields
-- DELETE /api/students/:id — delete a student
+- PATCH /api/students/:id — update selected fields [x]
+- DELETE /api/students/:id — delete a student [x]
 Learn: HTTP methods, route parameters, request bodies, status codes, Mongoose queries.
 
 
@@ -52,7 +52,7 @@ Example: GET /api/students?department=IT&page=2&limit=10
 Learn: query parameters, MongoDB filters, sort(), skip(), limit().
 
 
-
+ 
 
 
 
