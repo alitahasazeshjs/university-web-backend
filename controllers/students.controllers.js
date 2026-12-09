@@ -67,7 +67,11 @@ export const getStudent = async (req, res, next) => {
 export const getStudents = async (req, res, next) => {
   try {
     const { name, email, department } = req.query;
-    console.log("Name:", name);
+    const allowedSortFields = ["age", "createdAt"];
+
+    const sort = allowedSortFields.includes(req.query.sort?.replace("-", ""))
+      ? req.query.sort
+      : "createdAt";
     const page = Number(req.query.page) || 1;
     const limit = Number(req.query.limit) || 10;
 
@@ -84,7 +88,7 @@ export const getStudents = async (req, res, next) => {
 
     const skip = (page - 1) * limit;
     const students = await Student.find(filters)
-      .sort({ name: 1 })
+      .sort(sort)
       .skip(skip)
       .limit(limit);
 
@@ -104,11 +108,8 @@ export const getStudents = async (req, res, next) => {
 
 export const updateStudent = async (req, res, next) => {
   try {
-    const id = req.params.id;
-    const name = req.body.name;
-    const age = req.body.age;
-    const email = req.body.email;
-    const department = req.body.department;
+
+    const { id, name, age, email, department } = req.body;
 
     const updatedData = {};
     if (name !== undefined) updatedData.name = name;
@@ -165,33 +166,6 @@ export const deleteStudent = async (req, res, next) => {
     }
     res.status(200).json({
       message: "Student Deleted Successfully!",
-    });
-  } catch (error) {
-    next(error);
-  }
-};
-
-export const searchStudentByDepartment = async (req, res) => {
-  try {
-    const department = req.body.department;
-    if (!department) {
-      return res.status(400).json({
-        success: false,
-        message: "Please enter a department!",
-      });
-    }
-
-    const student = await Student.find({ department: department });
-
-    if (!student) {
-      return res.status(404).json({
-        message: "Student not found!",
-      });
-    }
-
-    res.status(200).json({
-      message: "Student found by department",
-      student,
     });
   } catch (error) {
     next(error);

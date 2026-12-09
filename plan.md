@@ -43,18 +43,15 @@ Learn: middleware, try/catch, next(error), Mongoose validation, HTTP errors.
 Day 3 — Search, filtering, sorting and pagination
 
 Make the API useful when the database contains thousands of students.
-- Search students by name or email.
-- Filter by department.
-- Sort by age or creation date.
-- Return 10 or 20 students per page.
+- Search students by name or email. [x]
+- Filter by department. [x]
+- Sort by age or creation date. [x]
+- Return 10 or 20 students per page. [x]
 Example: GET /api/students?department=IT&page=2&limit=10
-
-Learn: query parameters, MongoDB filters, sort(), skip(), limit().
+Learn: query parameters, MongoDB filters, sort(), skip(), limit(). [x]
 
 
  
-
-
 
 
 
@@ -66,14 +63,11 @@ Day 4 — Understand Express deeply
 
 Build reusable middleware and organize your code.
 - Logging middleware for every request. [x] (morgan)
-- Not-found middleware for unknown routes.
-- Centralized error handling.
-- Separate routes, controllers, models and services.
-- Understand the request-response lifecycle.
-Learn: app.use(), express.Router(), middleware order, next().
-
-
-
+- Not-found middleware for unknown routes. [x]
+- Centralized error handling. [x]
+- Separate routes, controllers, models and services. [x]
+- Understand the request-response lifecycle. [x]
+Learn: app.use(), express.Router(), middleware order, next() [x].
 
 
 
