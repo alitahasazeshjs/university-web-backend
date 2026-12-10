@@ -1,4 +1,6 @@
+import mongoose from "mongoose";
 import Student from "../models/student.model.js";
+import { escapeRegex } from "../utils/helper.js";
 
 export const createStudent = async (req, res, next) => {
   try {
@@ -11,6 +13,13 @@ export const createStudent = async (req, res, next) => {
       return res.status(400).json({
         success: false,
         message: "All fields are required!",
+      });
+    }
+
+    if (typeof name !== "string") {
+      return res.status(400).json({
+        success: false,
+        message: "Name should be text",
       });
     }
 
@@ -49,6 +58,11 @@ export const createStudent = async (req, res, next) => {
 export const getStudent = async (req, res, next) => {
   try {
     const id = req.params.id;
+    if (!mongoose.isValidObjectId(id)) {
+      return res.status(400).json({
+        message: "Invalid ID!",
+      });
+    }
     const student = await Student.findById(id);
     if (!student) {
       return res.status(404).json({
@@ -57,10 +71,7 @@ export const getStudent = async (req, res, next) => {
     }
     res.status(200).json({ student });
   } catch (error) {
-    res.status(500).json({
-      message: "Internal server error getStudent",
-      error: error.message,
-    });
+    next(error);
   }
 };
 
@@ -81,7 +92,7 @@ export const getStudents = async (req, res, next) => {
     };
     if (name) {
       filters.name = {
-        $regex: name,
+        $regex: escapeRegex(name),
         $options: "i",
       };
     }
@@ -108,18 +119,34 @@ export const getStudents = async (req, res, next) => {
 
 export const updateStudent = async (req, res, next) => {
   try {
+    const { id } = req.params;
+    const { name, age, email, department } = req.body;
 
-    const { id, name, age, email, department } = req.body;
+     if (!mongoose.isValidObjectId(id)) {
+      return res.status(400).json({
+        message: "Invalid ID!",
+      });
+    }
+
+    if (!name && !age && !email && !department) {
+      return res.status(400).json({
+        success: false,
+        message: "Please enter something",
+      });
+    }
+
+    const student = await Student.findById(id);
+
+    console.log("Student:", student);
+
+    if (!student) {
+      return res.status(404).json({
+        success: false,
+        message: "Student not found!",
+      });
+    }
 
     const updatedData = {};
-    if (name !== undefined) updatedData.name = name;
-    if (age !== undefined) updatedData.age = age;
-    if (email !== undefined) updatedData.email = email;
-    if (department !== undefined) updatedData.department = department;
-
-    if (Object.keys(updatedData).length === 0) {
-      return res.status(400).json({ message: "Change is required!" });
-    }
 
     if (age && typeof age !== "number") {
       return res.status(400).json({
@@ -135,7 +162,24 @@ export const updateStudent = async (req, res, next) => {
       });
     }
 
-    const student = await Student.findByIdAndUpdate(id, updatedData, {
+    if (name !== undefined && name !== student.name) updatedData.name = name;
+    if (age !== undefined && age !== student.age) updatedData.age = age;
+    if (email !== undefined && email !== student.email)
+      updatedData.email = email;
+    if (department !== undefined && department !== student.department)
+      updatedData.department = department;
+
+    if (Object.keys(updatedData).length === 0) {
+      return res
+        .status(200)
+        .json({
+          success: true,
+          message: "No changes were necessary",
+          data: student,
+        });
+    }
+
+    const updatedStudent = await Student.findByIdAndUpdate(id, updatedData, {
       new: true,
       runValidators: true,
     });
@@ -148,7 +192,7 @@ export const updateStudent = async (req, res, next) => {
 
     res.status(200).json({
       message: "Student Updated successfully",
-      student,
+      updatedStudent,
     });
   } catch (error) {
     next(error);
@@ -158,9 +202,15 @@ export const updateStudent = async (req, res, next) => {
 export const deleteStudent = async (req, res, next) => {
   try {
     const { id } = req.params;
+    if (!mongoose.isValidObjectId(id)) {
+      return res.status(400).json({
+        success: false,
+        message: "Invalid Student ID",
+      });
+    }
     const student = await Student.findByIdAndDelete(id);
     if (!student) {
-      return res.status(400).json({
+      return res.status(404).json({
         message: "No Student Found!",
       });
     }
