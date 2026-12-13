@@ -1,6 +1,7 @@
 import express from "express";
 import { connectDB } from "./db/db.js";
 import studentRouter from "./routers/students.routes.js";
+import authRouter from "./routers/auth.routes.js";
 import handleUnknownRoute from "./controllers/unknownRoutes.controller.js";
 import morgan from "morgan";
 
@@ -20,6 +21,7 @@ app.use(morgan("dev")); // morgan is a logging middleware for express, it helps 
 
 
 app.use("/api/students", studentRouter); // we register a router, Express directs requests beginning with /api/students to studentRouter.Think of /api/students as the main entrance to all your student-related routes.
+app.use("/api/auth", authRouter);
 
 
 // middlware for handling unkown routes

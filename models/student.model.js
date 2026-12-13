@@ -1,6 +1,6 @@
 import mongoose from "mongoose";
 
-const studentSchema = new mongoose.Schema( // Defines document strucutre and rules
+const studentSchema = new mongoose.Schema( // Defines document structure and rules
   {
     name: {
       type: String,
